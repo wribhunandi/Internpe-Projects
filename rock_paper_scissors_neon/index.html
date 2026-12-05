@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071329">
+  <title>Rock Paper Scissors | Neon Arena</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="floating-shapes" aria-hidden="true">
+    <span class="shape triangle triangle-one">△</span>
+    <span class="shape triangle triangle-two">△</span>
+    <span class="shape ring ring-one"></span>
+    <span class="shape ring ring-two"></span>
+    <span class="shape dot dot-one"></span>
+    <span class="shape dot dot-two"></span>
+  </div>
+
+  <main class="game-shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> THE ULTIMATE SHOWDOWN <span class="eyebrow-line"></span></div>
+      <h1><span class="title-rock">Rock</span> <span class="title-paper">Paper</span><br class="mobile-break"> <span class="title-scissors">Scissors</span></h1>
+      <p class="subtitle">Choose your move. Own the arena.</p>
+      <div class="round-pill"><span class="live-dot"></span><span id="round-label">ROUND 01</span></div>
+    </header>
+
+    <section class="choices-section" aria-label="Choose your move">
+      <button class="choice choice-rock" data-choice="rock" aria-label="Choose Rock">
+        <span class="choice-orbit"><span class="choice-emoji" aria-hidden="true">✊</span></span>
+        <span class="choice-label">ROCK</span>
+        <span class="choice-hint">Crushes scissors</span>
+      </button>
+      <button class="choice choice-paper" data-choice="paper" aria-label="Choose Paper">
+        <span class="choice-orbit"><span class="choice-emoji" aria-hidden="true">✋</span></span>
+        <span class="choice-label">PAPER</span>
+        <span class="choice-hint">Covers rock</span>
+      </button>
+      <button class="choice choice-scissors" data-choice="scissors" aria-label="Choose Scissors">
+        <span class="choice-orbit"><span class="choice-emoji" aria-hidden="true">✌️</span></span>
+        <span class="choice-label">SCISSORS</span>
+        <span class="choice-hint">Cuts paper</span>
+      </button>
+    </section>
+
+    <section class="battle-card" aria-live="polite" aria-label="Round result">
+      <div class="battle-topline"><span class="tiny-line"></span><span>THE BATTLE</span><span class="tiny-line"></span></div>
+      <div class="versus-stage" id="versus-stage">
+        <div class="fighter fighter-user" id="user-fighter">
+          <div class="fighter-ring ring-user"><span id="user-emoji">?</span></div>
+          <span class="fighter-name">YOU</span>
+        </div>
+        <div class="versus-mark">VS<span class="versus-flare"></span></div>
+        <div class="fighter fighter-computer" id="computer-fighter">
+          <div class="fighter-ring ring-computer"><span id="computer-emoji">?</span></div>
+          <span class="fighter-name">COMPUTER</span>
+        </div>
+      </div>
+      <div class="result-badge result-idle" id="result-badge">
+        <span class="result-icon" id="result-icon">✦</span>
+        <span id="result-message">Make your move!</span>
+      </div>
+      <p class="move-summary" id="move-summary">Your next win is one move away.</p>
+      <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+    </section>
+
+    <section class="scoreboard" aria-label="Scoreboard">
+      <div class="score-item score-user">
+        <div class="score-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2z"></path></svg>
+        </div>
+        <span class="score-label">YOUR SCORE</span>
+        <strong class="score-number" id="user-score">0</strong>
+        <span class="score-status" id="user-status">READY TO PLAY</span>
+      </div>
+      <div class="score-divider"><span></span></div>
+      <div class="score-item score-computer">
+        <div class="score-icon robot-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2v3M9 2h6M5 8h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2z"></path><circle cx="8.5" cy="13" r="1"></circle><circle cx="15.5" cy="13" r="1"></circle><path d="M9 17h6"></path></svg>
+        </div>
+        <span class="score-label">COMPUTER SCORE</span>
+        <strong class="score-number" id="computer-score">0</strong>
+        <span class="score-status" id="computer-status">READY TO PLAY</span>
+      </div>
+    </section>
+
+    <footer class="game-footer">
+      <button id="reset-button" class="reset-button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4.9 9a7.5 7.5 0 1 1-.4 5"></path></svg>
+        <span>Reset Game</span>
+      </button>
+      <p>MADE FOR THE COMPETITIVE SPIRIT <span>✦</span></p>
+    </footer>
+  </main>
+</body>
+</html>
